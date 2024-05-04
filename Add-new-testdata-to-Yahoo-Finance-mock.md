@@ -8,4 +8,4 @@ The mock makes use of two JSON files that contain the responses of Yahoo Finance
 4. This is important: **Run all tests locally before committing the JSON files!!** This way you can check if you haven’t broken any existing test.
 5. When a test fails, look what is going wrong. If the failing test is of a converter you changed, fix the test. If the test of another converter fails, you’ve probably broken the mock. Please try again and **first remove any local cache!**.
 6. When all tests succeed, commit the two JSON files that were changed. 
-7. **Do not commit the 
+7. **Do not commit the `converter.ts` changes**, but undo these so the converter is restored to it’s original state.
