@@ -2,7 +2,7 @@ When you add a new converter, of make a change to an existing one, you need to e
 
 The mock makes use of two JSON files that contain the responses of Yahoo Finance. Whenever you need to update a test, you need to add new securities to the JSON files. Use the guide below to add new data to the mock. Before you start, **please remove any local cache you may have!!** This impacts which data will be added to the testdata files (or rather, won’t). You can find the cache at `/var/tmp/e2g-cache`.
 
-1. Open the `src\converter.ts` file and change the line where the `SecurityService` is created from `const securityService = new SecurityService();` to `const securityService = new SecurityService(new YahooFinanceTestdataWriter());`. Don’t forget to update the import.
+1. Open the `src\converter.ts` file and change the line where the `SecurityService` is created from `const securityService = new SecurityService();` to `const securityService = new SecurityService(new YahooFinanceService(new YahooFinanceTestdataWriter()));`. Don’t forget to update the imports.
 2. Change the import file in your `.env`-file. 
 3. Run the converter in which you have made a change. After the converter has completed, you should have two JSON files with changes (in Git).
 4. This is important: **Run all tests locally before committing the JSON files!!** This way you can check if you haven’t broken any existing test.
