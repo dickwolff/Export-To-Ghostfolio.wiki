@@ -1,1 +1,1 @@
-Welcome to the Export-To-Ghostfolio wiki!
+Welcome to the Export to Ghostfolio wiki!
