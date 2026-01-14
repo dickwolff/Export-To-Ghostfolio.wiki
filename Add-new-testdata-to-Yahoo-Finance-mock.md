@@ -4,7 +4,11 @@ The mock makes use of two JSON files that contain the responses of Yahoo Finance
 
 Before you start, **please remove any local cache you may have!!** This impacts which data will be added to the testdata files (or rather, won’t). You can find the cache at `/var/tmp/e2g-cache`.
 
-1. Open the `src\converter.ts` file and change the line where the `SecurityService` is created from `securityService = new SecurityService();` to `securityService = new SecurityService(new YahooFinanceService(new YahooFinanceTestdataWriter()));`. Don’t forget to update the imports.
+1. Open the `src\yahooFinanceService.ts` file and add update the constructor to the following (don’t forget to update the imports):
+   ```ts
+   this.yahooFinance = new YahooFinance(config);
+   this.yahooFinanceTestdataWriter = new YahooFinanceTestdataWriter();
+   ``` 
 2. Add test lines to the sample file of the converter you updated.
 3. Change the import file in your `.env`-file (specify the correct sample file).
 4. Run the converter in which you have made a change. After the converter has completed, you should have two JSON files with changes (in Git).
